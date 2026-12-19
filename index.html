@@ -786,11 +786,11 @@
            1). The sixth lit row at 93% is the ground level with the garage and
            the lobby, so it gets no button. -->
       <div class="hero-marks" data-marks>
-        <button class="hero-mark" data-floor="5" data-label="Piso 5 · Dúplex 501 y 503, Dpto 502" style="left:56.5%;top:36.5%" aria-label="Piso 5: dúplex 501 y 503, y departamento 502. Ver tipologías."></button>
-        <button class="hero-mark" data-floor="4" data-label="Piso 4 · Dptos 401, 402 y 403" style="left:56.5%;top:45%" aria-label="Piso 4: departamentos 401, 402 y 403. Ver tipologías."></button>
-        <button class="hero-mark" data-floor="3" data-label="Piso 3 · Dptos 301, 302 y 303" style="left:56.5%;top:56.5%" aria-label="Piso 3: departamentos 301, 302 y 303. Ver tipologías."></button>
-        <button class="hero-mark" data-floor="2" data-label="Piso 2 · Dptos 201, 202 y 203" style="left:56.5%;top:69.5%" aria-label="Piso 2: departamentos 201, 202 y 203. Ver tipologías."></button>
-        <button class="hero-mark" data-floor="1" data-label="Piso 1 · Dptos 101 y 102" style="left:56.5%;top:81.5%" aria-label="Piso 1: departamentos 101 y 102. Ver tipologías."></button>
+        <button class="hero-mark" data-floor="5" data-label="Piso 5" style="left:56.5%;top:36.5%" aria-label="Piso 5: dúplex 501 y 503, y departamento 502. Ver tipologías."></button>
+        <button class="hero-mark" data-floor="4" data-label="Piso 4" style="left:56.5%;top:45%" aria-label="Piso 4: departamentos 401, 402 y 403. Ver tipologías."></button>
+        <button class="hero-mark" data-floor="3" data-label="Piso 3" style="left:56.5%;top:56.5%" aria-label="Piso 3: departamentos 301, 302 y 303. Ver tipologías."></button>
+        <button class="hero-mark" data-floor="2" data-label="Piso 2" style="left:56.5%;top:69.5%" aria-label="Piso 2: departamentos 201, 202 y 203. Ver tipologías."></button>
+        <button class="hero-mark" data-floor="1" data-label="Piso 1" style="left:56.5%;top:81.5%" aria-label="Piso 1: departamentos 101 y 102. Ver tipologías."></button>
       </div>
     </div>
   </section>
@@ -1654,11 +1654,11 @@
   var lastFocus = null;
 
   var FLOOR_LABEL = {
-    1: 'Dptos 101 y 102',
-    2: 'Dptos 201 · 202 · 203',
-    3: 'Dptos 301 · 302 · 303',
-    4: 'Dptos 401 · 402 · 403',
-    5: 'Dúplex 501 · Dpto 502 · Dúplex 503'
+    1: 'Piso 1',
+    2: 'Piso 2',
+    3: 'Piso 3',
+    4: 'Piso 4',
+    5: 'Piso 5'
   };
 
   /* The section viewer: one typology at a time, arrows to move. The seven
@@ -2023,7 +2023,6 @@
     var txt = (el && el.textContent) || '';
     var m = txt.match(/Tipo\s*([1-8])/i);
     if (m) return +m[1];
-    if (/Dpto\s*103/i.test(txt)) return 8;
     return 0;
   }
   var t = 0;
@@ -2330,7 +2329,7 @@
 <script>
 (function () {
   /* por número de tipología: Tipo 3 (201·301·401), Tipo 5 (303) y Tipo 4
-     (202·302·502). Los títulos ya no llevan "Dptos": la tarjeta dice "Tipo N". */
+     (202·302·502). La tarjeta dice solo "Tipo N". */
   var RECORRIDOS = {
     3: { titulo: 'Tipo 3', videos: [{ src: 'assets/tipo-3.mp4', poster: 'assets/tipo-3-poster.webp' }] },
     5: { titulo: 'Tipo 5', videos: [{ src: 'assets/depa-303.mp4', poster: 'assets/depa-303-poster.webp' }] },
