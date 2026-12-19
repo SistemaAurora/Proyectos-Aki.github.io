@@ -627,33 +627,20 @@
 
   .hero-marks { display: none; }
 
-  /* the client asked for the sold units to keep their description with
-     VENDIDO over them: a diagonal stamp on a fully sold type, struck numbers
-     and a note on a type with only some units sold */
-  .aki-sold-stamp {
-    position: absolute; inset: 0;
-    display: flex; align-items: center; justify-content: center;
-    pointer-events: none; z-index: 3;
+  /* las unidades vendidas: la tarjeta entera va en gris, como si no se pudiera
+     abrir, y en la página no aparece la palabra "vendido" en ninguna parte */
+  .aki-sold-card {
+    filter: grayscale(1);
+    opacity: 0.55;
+    pointer-events: none;
+    user-select: none;
   }
-  .aki-sold-stamp span {
-    transform: rotate(-14deg);
-    padding: 0.5em 0.95em;
-    border: 4px solid rgba(211, 47, 47, 0.95);
-    border-radius: 0.2em;
-    background: rgba(250, 248, 245, 0.9);
-    color: #d32f2f;
-    font-family: "Space Grotesk", system-ui, sans-serif;
-    font-size: clamp(30px, 3.6vw, 46px);
-    font-weight: 800;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    line-height: 1;
-  }
+  .aki-sold-card:hover { box-shadow: none; }
   .aki-sold-note {
     margin: 0.9rem 0 0;
     font-size: 0.72rem;
     letter-spacing: 0.04em;
-    color: #b3261e;
+    color: #8c6b45;
   }
   /* the floating WhatsApp: the official glyph in its green circle */
   #aki-wa-float {
@@ -691,8 +678,8 @@
     border-radius: 9999px; padding: .45em 1em; white-space: nowrap;
   }
   .aki-lb-chip--state {
-    color: #f2b8b0; border-color: rgba(198, 40, 40, .85);
-    background: rgba(198, 40, 40, .2);
+    color: #faf8f5; border-color: rgba(140, 107, 69, .9);
+    background: rgba(140, 107, 69, .35);
   }
   .aki-lb-chip--area { letter-spacing: .08em; }
   .aki-lb-chip[hidden], .aki-lb-btn[hidden] { display: none; }
@@ -766,7 +753,7 @@
     <a class="site-bar__link site-bar__link--sec" href="#el-edificio">El edificio</a>
   </nav>
 
-  <a class="site-bar__brand" href="#top" aria-label="Proyectos KI, ir al inicio">
+  <a class="site-bar__brand" href="#top" aria-label="Proyectos AKI, ir al inicio">
     <img class="site-bar__logo site-bar__logo--day" src="assets/logo-ink.png" alt="" width="1427" height="796">
     <img class="site-bar__logo site-bar__logo--night" src="assets/logo-bone.png" alt="" width="1427" height="796">
   </a>
@@ -827,27 +814,13 @@
 <section class="py-16 lg:py-24 px-6 lg:px-12 max-w-7xl mx-auto border-t border-outline-variant/50" id="estilo-vida">
 <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
 <div class="max-w-2xl">
-<span class="font-label-technical text-[10px] text-secondary uppercase tracking-widest block mb-2">Selector Inteligente</span>
+<span class="font-label-technical text-[10px] text-secondary uppercase tracking-widest block mb-2">Tipologías</span>
 <h2 class="font-headline-lg text-3xl lg:text-4xl text-primary font-medium mb-3">Encuentra tu espacio según tu propósito</h2>
 <p class="font-body-md text-sm md:text-base text-on-surface-variant">
-        Filtra las residencias por estilo de vida o inversión. Consulta la ficha ampliada, cuota estimada y planos tectónicos.
+        Conoce las tipologías del Edificio AKI y consulta la ficha ampliada de cada una.
       </p>
 </div>
-<!-- Profile Segment Tabs -->
-<div class="flex flex-wrap gap-2 p-1.5 bg-surface-container rounded-full border border-outline-variant/60">
-<button class="px-4 py-2 rounded-full font-label-technical text-xs tracking-wider uppercase transition-all bg-primary text-white shadow-sm" id="btn-prof-all" onclick="filterByProfile('all')">
-        Todos (8)
-      </button>
-<button class="px-4 py-2 rounded-full font-label-technical text-xs tracking-wider uppercase transition-all text-on-surface-variant hover:text-primary" id="btn-prof-inversion" onclick="filterByProfile('inversion')">
-        Inversionista / Renta
-      </button>
-<button class="px-4 py-2 rounded-full font-label-technical text-xs tracking-wider uppercase transition-all text-on-surface-variant hover:text-primary" id="btn-prof-jovenes" onclick="filterByProfile('jovenes')">
-        Jóvenes &amp; Parejas
-      </button>
-<button class="px-4 py-2 rounded-full font-label-technical text-xs tracking-wider uppercase transition-all text-on-surface-variant hover:text-primary" id="btn-prof-familias" onclick="filterByProfile('familias')">
-        Familias &amp; Dúplex
-      </button>
-</div>
+
 </div>
 <!-- Cards Grid with Typology Cards -->
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="typology-cards-container">
@@ -1139,14 +1112,6 @@
 <span class="material-symbols-outlined text-secondary text-base">mail</span>
 <a class="hover:text-secondary underline" href="mailto:proyectosakisac@gmail.com">proyectosakisac@gmail.com</a>
 </li>
-<li class="flex items-center gap-3">
-<span class="material-symbols-outlined text-secondary text-base">photo_camera</span>
-<a class="hover:text-secondary underline" href="https://instagram.com/proyectos.aki" rel="noopener noreferrer" target="_blank">Instagram @proyectos.aki</a>
-</li>
-<li class="flex items-center gap-3">
-<span class="material-symbols-outlined text-secondary text-base">public</span>
-<a class="hover:text-secondary underline" href="https://facebook.com/ProyectosAki" rel="noopener noreferrer" target="_blank">Facebook ProyectosAki</a>
-</li>
 </ul>
 </div>
 <!-- Dossier Request Form -->
@@ -1155,8 +1120,8 @@
 <h3 class="font-headline-sm text-xl text-primary font-medium">Solicitar Dossier &amp; Precios</h3>
 <span class="px-2.5 py-0.5 rounded-full bg-secondary/10 text-secondary text-[10px] font-mono uppercase">Preventa 2026</span>
 </div>
-<p class="text-xs text-on-surface-variant mb-6">Completa tus datos y te enviaremos al instante el catálogo digital con cotizaciones detalladas.</p>
-<form class="space-y-4" onsubmit="event.preventDefault(); alert('Gracias por su interés en Edificio AKI. Un asesor senior le enviará el dossier por WhatsApp y correo electrónico.');">
+<p class="text-xs text-on-surface-variant mb-6">Completa tus datos y un asesor te contactará con la información que necesites.</p>
+<form class="space-y-4" onsubmit="event.preventDefault();">
 <div>
 <label class="block font-label-technical text-[10px] text-outline uppercase tracking-wider mb-1">Nombre Completo</label>
 <input class="w-full bg-surface-container-low border border-outline-variant/60 focus:border-primary focus:ring-0 text-on-surface text-xs py-2.5 px-3 rounded-lg transition-colors" placeholder="Ej. Mariana Ramos" required="" type="text"/>
@@ -1183,10 +1148,10 @@
 </div>
 <div>
 <label class="block font-label-technical text-[10px] text-outline uppercase tracking-wider mb-1">Consulta o Requerimiento Específico</label>
-<textarea class="w-full bg-surface-container-low border border-outline-variant/60 focus:border-primary focus:ring-0 text-on-surface text-xs py-2 px-3 rounded-lg transition-colors" placeholder="Deseo conocer opciones de financiamiento y programar visita al showroom..." rows="3"></textarea>
+<textarea class="w-full bg-surface-container-low border border-outline-variant/60 focus:border-primary focus:ring-0 text-on-surface text-xs py-2 px-3 rounded-lg transition-colors" placeholder="Deseo conocer opciones de financiamiento y coordinar una visita." rows="3"></textarea>
 </div>
 <button class="w-full bg-primary text-white py-3.5 rounded-full font-label-technical text-xs uppercase tracking-widest hover:bg-neutral-800 transition-all shadow-md" type="submit">
-            Descargar Dossier &amp; Contactar Asesor
+            Solicitar información
           </button>
 </form>
 </div>
@@ -1203,7 +1168,7 @@
 <span class="font-display text-lg text-white font-medium">EDIFICIO AKI</span>
 </div>
 <p class="text-xs text-white/50 max-w-md">
-        © 2026 Proyectos KI SAC. Jr. Prolongación Cuzco 1286, San Miguel, Lima. Arquitectura boutique contemporánea.
+        © 2026 Proyectos AKI SAC. Jr. Prolongación Cuzco 1286, San Miguel, Lima. Arquitectura boutique contemporánea.
       </p>
 </div>
 <div class="flex flex-wrap items-center gap-6 text-xs font-label-technical uppercase tracking-wider text-white/60">
@@ -1266,7 +1231,7 @@
   const typologies = [
     {
       id: 0,
-      code: "Tipo 1 · Dpto 101",
+      code: "Tipo 1",
       profile: "inversion",
       profileLabel: "Inversionista / Renta",
       view: "Vista interior con jardín",
@@ -1277,11 +1242,11 @@
       precioEst: "$59,900 USD",
       cuotaEst: "S/ 1,380 / mes",
       ambientes: "Estar · Kitchenet · Baño completo · Dormitorio · Jardinera · Patio · Lavandería",
-      waLink: "https://wa.me/51915214505?text=Hola%2C%20quiero%20informaci%C3%B3n%20del%20Dpto%20101%20%28Tipo%201%29%20del%20Edificio%20AKI."
+      waLink: "https://wa.me/51915214505?text=Hola%2C%20quiero%20informaci%C3%B3n%20del%20Tipo%201%20del%20Edificio%20AKI."
     },
     {
       id: 1,
-      code: "Tipo 2 · Dpto 102",
+      code: "Tipo 2",
       profile: "jovenes",
       profileLabel: "Jóvenes & Parejas",
       view: "Vista interior con terraza privada",
@@ -1292,11 +1257,11 @@
       precioEst: "$68,500 USD",
       cuotaEst: "S/ 1,590 / mes",
       ambientes: "Estar · Kitchenet · Baño · Dormitorio · Terraza apergolada · Patio privado",
-      waLink: "https://wa.me/51915214505?text=Hola%2C%20quiero%20informaci%C3%B3n%20del%20Dpto%20102%20%28Tipo%202%29%20del%20Edificio%20AKI."
+      waLink: "https://wa.me/51915214505?text=Hola%2C%20quiero%20informaci%C3%B3n%20del%20Tipo%202%20del%20Edificio%20AKI."
     },
     {
       id: 2,
-      code: "Tipo 3 · Dptos 201 · 301 · 401",
+      code: "Tipo 3",
       profile: "familias",
       profileLabel: "Familias & Dúplex",
       view: "Vista exterior a calle residencial",
@@ -1311,7 +1276,7 @@
     },
     {
       id: 3,
-      code: "Tipo 4 · Dptos 202 · 302 · 402 · 502",
+      code: "Tipo 4",
       profile: "inversion",
       profileLabel: "Inversionista / Renta",
       view: "Vista interior pacífica",
@@ -1326,7 +1291,7 @@
     },
     {
       id: 4,
-      code: "Tipo 5 · Dptos 203 · 303 · 403",
+      code: "Tipo 5",
       profile: "jovenes",
       profileLabel: "Jóvenes & Parejas",
       view: "Vista interior con estudio",
@@ -1341,7 +1306,7 @@
     },
     {
       id: 5,
-      code: "Tipo 6 · Dúplex Penthouse 501",
+      code: "Tipo 6",
       profile: "familias",
       profileLabel: "Familias & Dúplex",
       view: "Vista exterior panorámica",
@@ -1356,7 +1321,7 @@
     },
     {
       id: 6,
-      code: "Tipo 7 · Dúplex Penthouse 503",
+      code: "Tipo 7",
       profile: "familias",
       profileLabel: "Familias & Dúplex",
       view: "Vista interior con dobles patios",
@@ -1371,7 +1336,7 @@
     },
     {
       id: 7,
-      code: "Dpto 103",
+      code: "Tipo 8",
       profile: "jovenes",
       profileLabel: "Jóvenes & Parejas",
       view: "Vista interior con patio",
@@ -1382,7 +1347,7 @@
       precioEst: "",
       cuotaEst: "cuota",
       ambientes: "Estar · Kitchenet · Baño · Dormitorio con closet · Escritorio · Lavandería · Patio",
-      waLink: "https://wa.me/51915214505?text=Hola%2C%20quiero%20informaci%C3%B3n%20del%20Dpto%20103%20del%20Edificio%20AKI."
+      waLink: "https://wa.me/51915214505?text=Hola%2C%20quiero%20informaci%C3%B3n%20del%20Tipo%208%20del%20Edificio%20AKI."
     }
   ];
 
@@ -1953,18 +1918,8 @@
   window.addEventListener('load', sweep);
   sweep();
 
-  // the dossier: the brochure, downloaded; and the enquiry: the form's answers
-  // become the WhatsApp message
+  // the enquiry: the form's answers become the WhatsApp message
   var contact = document.getElementById('contacto');
-  if (contact && !document.getElementById('aki-dossier')) {
-    var b = document.createElement('a');
-    b.id = 'aki-dossier';
-    b.href = 'brochure-aki.pdf';
-    b.setAttribute('download', 'Brochure-Edificio-AKI.pdf');
-    b.className = 'inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-white font-label-technical text-xs uppercase tracking-widest mt-8';
-    b.textContent = 'Descargar brochure';
-    contact.appendChild(b);
-  }
   var form = contact ? contact.querySelector('form') : null;
   if (form && !form.dataset.akiWired) {
     form.dataset.akiWired = '1';
@@ -2014,42 +1969,30 @@
       img.className = 'w-full rounded-xl border border-outline-variant mb-4 bg-white cursor-zoom-in';
       card.insertBefore(img, card.firstChild);
     });
-    // the sold units: a type sold out gets the diagonal stamp; a type with
-    // some units sold keeps its description and gets those numbers struck
-    // through, with a note saying which unit is still available
+    // las unidades vendidas: la tarjeta entera va en gris, como si no se pudiera
+    // abrir, y sin la palabra "vendido" en ninguna parte. Si el tipo tiene
+    // unidades disponibles (Tipo 5), la tarjeta sigue activa y la nota dice
+    // solo cuál queda.
     document.querySelectorAll('#typology-cards-container > div').forEach(function (card) {
       var t = cardType(card);
       var units = SOLD.units[t] || [];
       var sold = SOLD.sold[t] || [];
       if (!sold.length) return;
       if (units.length && sold.length >= units.length) {
-        if (!card.querySelector('.aki-sold-stamp')) {
-          card.style.position = 'relative';
-          var stamp = document.createElement('div');
-          stamp.className = 'aki-sold-stamp';
-          stamp.innerHTML = '<span>Vendido</span>';
-          card.appendChild(stamp);
-        }
+        card.classList.add('aki-sold-card');
+        card.setAttribute('inert', '');
+        card.setAttribute('aria-disabled', 'true');
         return;
       }
       var h = card.querySelector('h3');
-      if (h && !h.dataset.akiSold) {
-        h.dataset.akiSold = '1';
-        var html = '';
-        h.textContent.split(/(\d{3})/).forEach(function (part) {
-          if (sold.indexOf(part) !== -1) html += '<s>' + part + '</s>';
-          else html += part.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-        });
-        h.innerHTML = html;
-      }
-      // the note goes into the card's text block (the h3's parent), never into
-      // the ficha image: an <img> accepts children but never renders them
       if (h && h.parentElement && !card.querySelector('.aki-sold-note')) {
         var left = units.filter(function (u) { return sold.indexOf(u) === -1; });
-        var note = document.createElement('p');
-        note.className = 'aki-sold-note';
-        note.textContent = 'Vendidos: ' + sold.join(' y ') + (left.length ? ' · Disponible: ' + left.join(', ') : '');
-        h.parentElement.appendChild(note);
+        if (left.length) {
+          var note = document.createElement('p');
+          note.className = 'aki-sold-note';
+          note.textContent = 'Disponible: ' + left.join(', ');
+          h.parentElement.appendChild(note);
+        }
       }
     });
     // the floating WhatsApp: always one tap away (the client asked for it)
@@ -2075,10 +2018,10 @@
   var FICHA_BY_TYPE = {"2":"assets/ficha-tipo-2.webp","3":"assets/ficha-tipo-3.webp","4":"assets/ficha-tipo-4.webp","5":"assets/ficha-tipo-5.webp","6":"assets/ficha-tipo-6.webp","7":"assets/ficha-tipo-7.webp"};
   var SOLD = {"units":{"1":["101"],"2":["102"],"3":["201","301","401"],"4":["202","302","402","502"],"5":["203","303","403"],"6":["501"],"7":["503"],"8":["103"]},"sold":{"1":["101"],"2":["102"],"5":["303","403"],"8":["103"]}};
   var AREA_TOTAL = {"6":"Techada total 102.08 m² · Ocupada total 123.33 m²","7":"Techada total 84 m² · Ocupada total 134 m²"};
-  var TIPOS = {"1":{"label":"Tipo 1 · Dpto 101","short":"Tipo 1","wa":"https://wa.me/51915214505?text=Hola%2C%20quiero%20informaci%C3%B3n%20del%20Dpto%20101%20%28Tipo%201%29%20del%20Edificio%20AKI."},"2":{"label":"Tipo 2 · Dpto 102","short":"Tipo 2","wa":"https://wa.me/51915214505?text=Hola%2C%20quiero%20informaci%C3%B3n%20del%20Dpto%20102%20%28Tipo%202%29%20del%20Edificio%20AKI."},"3":{"label":"Tipo 3 · Dptos 201 · 301 · 401","short":"Tipo 3","wa":"https://wa.me/51915214505?text=Hola%2C%20quiero%20informaci%C3%B3n%20del%20Tipo%203%20%2870m2%29%20del%20Edificio%20AKI."},"4":{"label":"Tipo 4 · Dptos 202 · 302 · 402 · 502","short":"Tipo 4","wa":"https://wa.me/51915214505?text=Hola%2C%20quiero%20informaci%C3%B3n%20del%20Tipo%204%20%2832m2%29%20del%20Edificio%20AKI."},"5":{"label":"Tipo 5 · Dptos 203 · 303 · 403","short":"Tipo 5","wa":"https://wa.me/51915214505?text=Hola%2C%20quiero%20informaci%C3%B3n%20del%20Tipo%205%20%2855m2%29%20del%20Edificio%20AKI."},"6":{"label":"Tipo 6 · Dúplex Penthouse 501","short":"Tipo 6","wa":"https://wa.me/51915214505?text=Hola%2C%20quiero%20informaci%C3%B3n%20del%20Duplex%20501%20del%20Edificio%20AKI."},"7":{"label":"Tipo 7 · Dúplex Penthouse 503","short":"Tipo 7","wa":"https://wa.me/51915214505?text=Hola%2C%20quiero%20informaci%C3%B3n%20del%20Duplex%20503%20del%20Edificio%20AKI."},"8":{"label":"Dpto 103","short":"Dpto 103","wa":"https://wa.me/51915214505?text=Hola%2C%20quiero%20informaci%C3%B3n%20del%20Dpto%20103%20del%20Edificio%20AKI."}};
+  var TIPOS = {"1":{"label":"Tipo 1","short":"Tipo 1","wa":"https://wa.me/51915214505?text=Hola%2C%20quiero%20informaci%C3%B3n%20del%20Tipo%201%20del%20Edificio%20AKI."},"2":{"label":"Tipo 2","short":"Tipo 2","wa":"https://wa.me/51915214505?text=Hola%2C%20quiero%20informaci%C3%B3n%20del%20Tipo%202%20del%20Edificio%20AKI."},"3":{"label":"Tipo 3","short":"Tipo 3","wa":"https://wa.me/51915214505?text=Hola%2C%20quiero%20informaci%C3%B3n%20del%20Tipo%203%20%2870m2%29%20del%20Edificio%20AKI."},"4":{"label":"Tipo 4","short":"Tipo 4","wa":"https://wa.me/51915214505?text=Hola%2C%20quiero%20informaci%C3%B3n%20del%20Tipo%204%20%2832m2%29%20del%20Edificio%20AKI."},"5":{"label":"Tipo 5","short":"Tipo 5","wa":"https://wa.me/51915214505?text=Hola%2C%20quiero%20informaci%C3%B3n%20del%20Tipo%205%20%2855m2%29%20del%20Edificio%20AKI."},"6":{"label":"Tipo 6","short":"Tipo 6","wa":"https://wa.me/51915214505?text=Hola%2C%20quiero%20informaci%C3%B3n%20del%20Duplex%20501%20del%20Edificio%20AKI."},"7":{"label":"Tipo 7","short":"Tipo 7","wa":"https://wa.me/51915214505?text=Hola%2C%20quiero%20informaci%C3%B3n%20del%20Duplex%20503%20del%20Edificio%20AKI."},"8":{"label":"Tipo 8","short":"Tipo 8","wa":"https://wa.me/51915214505?text=Hola%2C%20quiero%20informaci%C3%B3n%20del%20Tipo%208%20del%20Edificio%20AKI."}};
   function cardType(el) {
     var txt = (el && el.textContent) || '';
-    var m = txt.match(/Tipo\s*([1-7])/i);
+    var m = txt.match(/Tipo\s*([1-8])/i);
     if (m) return +m[1];
     if (/Dpto\s*103/i.test(txt)) return 8;
     return 0;
@@ -2107,8 +2050,10 @@
     var units = SOLD.units[t] || [];
     var sold = SOLD.sold[t] || [];
     if (!sold.length) return '';
-    if (units.length && sold.length >= units.length) return 'Vendido';
-    return 'Vendidos: ' + sold.join(' y ');
+    // sin la palabra "vendido": si queda algo, se dice qué unidad está disponible
+    var left = units.filter(function (u) { return sold.indexOf(u) === -1; });
+    if (units.length && sold.length >= units.length) return '';
+    return left.length ? 'Disponible: ' + left.join(', ') : '';
   }
   function closeLightbox() {
     var lb = document.getElementById('aki-lightbox');
@@ -2216,12 +2161,12 @@
 </script>
 
 <script>
-/* The contact block, as the client asked:
-   - the email field and its label go
-   - "Solicitar Dossier" reads "Solicitar Brochure"
-   - the form's own button reads "Descargar Brochure" and really downloads the
-     brochure, then opens the WhatsApp chat with the answers
-   - the extra standalone download button is removed (one button does it all) */
+/* El bloque de contacto, como pidió el cliente:
+   - sin campo de correo electrónico
+   - "Solicitar Dossier" pasa a "Solicitar información"
+   - el botón del formulario dice "Solicitar información" y abre el WhatsApp
+     con las respuestas (el brochure ya no se descarga)
+   - no hay botón aparte de descarga */
 (function () {
   function fix() {
     var c = document.getElementById('contacto');
@@ -2239,23 +2184,17 @@
     c.querySelectorAll('*').forEach(function (el) {
       if (el.children.length) return;
       if (/solicitar\s+dossier/i.test(el.textContent || '')) {
-        el.textContent = (el.textContent || '').replace(/solicitar\s+dossier(\s*&\s*precios)?/i, 'Solicitar Brochure');
+        el.textContent = (el.textContent || '').replace(/solicitar\s+dossier(\s*&\s*precios)?/i, 'Solicitar información');
       }
     });
-    // 3 · one button: downloads the brochure, then opens the chat
+    // 3 · one button: opens the chat with the answers
     var btn = c.querySelector('button');
     if (btn && !btn.dataset.akiWired) {
       btn.dataset.akiWired = '1';
-      btn.textContent = 'Descargar Brochure';
+      btn.textContent = 'Solicitar información';
       btn.addEventListener('click', function (e) {
         e.preventDefault();
         e.stopPropagation();
-        var a = document.createElement('a');
-        a.href = 'brochure-aki.pdf';
-        a.setAttribute('download', 'Brochure-Edificio-AKI.pdf');
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
         var parts = [];
         try {
           // the fields carry no name attribute, so they are read by position
@@ -2267,12 +2206,10 @@
           });
         } catch (err) {}
         var msg = 'Hola, quiero informacion del Edificio AKI.' + (parts.length ? ' ' + parts.join(' | ') : '');
-        setTimeout(function () {
-          window.open('https://wa.me/51915214505?text=' + encodeURIComponent(msg), '_blank');
-        }, 700);
+        window.open('https://wa.me/51915214505?text=' + encodeURIComponent(msg), '_blank');
       }, true);
     }
-    // 4 · the standalone button I had added goes
+    // 4 · por si quedara un botón aparte de descarga, se quita
     var solo = document.getElementById('aki-dossier');
     if (solo) solo.remove();
   }
@@ -2280,37 +2217,6 @@
   new MutationObserver(function () { clearTimeout(t); t = setTimeout(fix, 160); }).observe(document.documentElement, { subtree: true, childList: true });
   window.addEventListener('load', fix);
   fix();
-})();
-</script>
-
-<script>
-/* Unidades vendidas. La lista vive aquí: marcar o desmarcar otra unidad es una
-   línea. La tarjeta se atenúa y lleva su aviso. */
-(function () {
-  var VENDIDAS = [];   // el sistema de vendidos del sitio vive en SOLD_UNITS
-  function mark() {
-    var cards = document.querySelectorAll('#typology-cards-container > div');
-    Array.prototype.forEach.call(cards, function (card) {
-      var txt = card.textContent || '';
-      // only the units line counts, so an area like 102.08 m² cannot match
-      var unidades = (txt.match(/Dptos?[\s\d·|,]+/) || [''])[0];
-      var sold = VENDIDAS.some(function (u) { return new RegExp('(^|[^0-9])' + u + '([^0-9]|$)').test(unidades); });
-      if (!sold) return;
-      // la tarjeta no se atenúa: se ve igual que las demás, solo con su aviso
-      if (card.querySelector('.aki-sold')) return;
-      if (getComputedStyle(card).position === 'static') card.style.position = 'relative';
-      var b = document.createElement('span');
-      b.className = 'aki-sold';
-      b.style.cssText = 'position:absolute;top:1rem;right:1rem;z-index:10;padding:.3rem .85rem;border-radius:999px;' +
-        'background:#121212;color:#fff;font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:500';
-      b.textContent = 'Vendido';
-      card.appendChild(b);
-    });
-  }
-  var t = 0;
-  new MutationObserver(function () { clearTimeout(t); t = setTimeout(mark, 160); }).observe(document.documentElement, { subtree: true, childList: true });
-  window.addEventListener('load', mark);
-  mark();
 })();
 </script>
 
@@ -2423,10 +2329,12 @@
 </style>
 <script>
 (function () {
+  /* por número de tipología: Tipo 3 (201·301·401), Tipo 5 (303) y Tipo 4
+     (202·302·502). Los títulos ya no llevan "Dptos": la tarjeta dice "Tipo N". */
   var RECORRIDOS = {
-    '201': { titulo: 'Dptos 201 · 301 · 401', videos: [{ src: 'assets/tipo-3.mp4', poster: 'assets/tipo-3-poster.webp' }] },
-    '303': { titulo: 'Dpto 303', videos: [{ src: 'assets/depa-303.mp4', poster: 'assets/depa-303-poster.webp' }] },
-    '202': { titulo: 'Dptos 202 · 302 · 502', videos: [
+    3: { titulo: 'Tipo 3', videos: [{ src: 'assets/tipo-3.mp4', poster: 'assets/tipo-3-poster.webp' }] },
+    5: { titulo: 'Tipo 5', videos: [{ src: 'assets/depa-303.mp4', poster: 'assets/depa-303-poster.webp' }] },
+    4: { titulo: 'Tipo 4', videos: [
       { src: 'assets/depa-202.mp4', poster: 'assets/depa-202-poster.webp' }
     ] }
   };
@@ -2496,14 +2404,17 @@
     }
   }
 
+  /* la tarjeta dice "Tipo N": ese número decide qué recorrido le toca */
+  function tipoDe(card) {
+    var m = ((card && card.textContent) || '').match(/Tipo\s*([1-8])/i);
+    return m ? +m[1] : 0;
+  }
+
   function addButtons() {
     var cards = document.querySelectorAll('#typology-cards-container > div');
     Array.prototype.forEach.call(cards, function (card) {
-      var unidades = ((card.textContent || '').match(/Dptos?[\s\d·|,]+/) || [''])[0];
-      var key = Object.keys(RECORRIDOS).filter(function (u) {
-        return new RegExp('(^|[^0-9])' + u + '([^0-9]|$)').test(unidades);
-      })[0];
-      if (!key || card.querySelector('.aki-vbtn')) return;
+      var key = tipoDe(card);
+      if (!RECORRIDOS[key] || card.querySelector('.aki-vbtn')) return;
       var primerBoton = card.querySelector('button');
       var zona = primerBoton ? primerBoton.parentElement : null;
       if (!zona || !zona.parentElement) return;
@@ -2542,11 +2453,8 @@
     e.preventDefault();
     e.stopPropagation();
     var card = btn.closest('#typology-cards-container > div');
-    var unidades = card ? ((card.textContent || '').match(/Dptos?[\s\d·|,]+/) || [''])[0] : '';
-    var key = Object.keys(RECORRIDOS).filter(function (u) {
-      return new RegExp('(^|[^0-9])' + u + '([^0-9]|$)').test(unidades);
-    })[0];
-    if (key) openRecorrido(key);
+    var key = card ? tipoDe(card) : 0;
+    if (RECORRIDOS[key]) openRecorrido(key);
   }, true);
 
   function run() { addButtons(); restyleHint(); }
